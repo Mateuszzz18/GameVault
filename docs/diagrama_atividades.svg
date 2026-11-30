@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1340" viewBox="0 0 1120 1340">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .lane-bg-left { fill: #f7fafc; stroke: #a0aec0; stroke-width: 1.5; }
+      .lane-bg-right { fill: #ffffff; stroke: #a0aec0; stroke-width: 1.5; }
+      .lane-hdr { fill: #edf2f7; stroke: #718096; stroke-width: 1.5; }
+      .lane-title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #1a202c; text-anchor: middle; }
+      .frame-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1a202c; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; fill: #4a5568; }
+      .action { fill: #ebf8ff; stroke: #2b6cb0; stroke-width: 1.8; rx: 14; ry: 14; }
+      .action-sys { fill: #f0fff4; stroke: #276749; stroke-width: 1.8; rx: 14; ry: 14; }
+      .action-err { fill: #fff5f5; stroke: #c53030; stroke-width: 1.8; rx: 14; ry: 14; }
+      .act-text { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; fill: #1a202c; text-anchor: middle; }
+      .act-text-err { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.8px; fill: #9b2c2c; text-anchor: middle; }
+      .diamond { fill: #fefcbf; stroke: #b7791f; stroke-width: 1.8; }
+      .merge { fill: #edf2f7; stroke: #4a5568; stroke-width: 1.8; }
+      .flow { stroke: #2d3748; stroke-width: 1.7; fill: none; }
+      .flow-err { stroke: #c53030; stroke-width: 1.6; fill: none; }
+      .guard { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: bold; fill: #2b6cb0; }
+      .guard-err { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: bold; fill: #c53030; }
+      .dec-label { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; font-weight: bold; fill: #744210; }
+      .pill { fill: #f7fafc; fill-opacity: 0.92; rx: 3; ry: 3; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d3748"/>
+    </marker>
+    <marker id="arr-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1120" height="1340"/>
+  <rect x="16" y="14" width="1088" height="1312" fill="none" stroke="#cbd5e0" stroke-width="1.5"/>
+  <polygon points="16,14 435,14 435,38 418,52 16,52" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1.5"/>
+  <text x="28" y="37" class="frame-label">act  Cadastrar Jogo e Acompanhar até Zerar</text>
+  <text x="1092" y="37" class="subtitle" text-anchor="end">GameVault — Diagrama de Atividades (UML 2.5)</text>
+  <rect class="lane-bg-left" x="28" y="74" width="462" height="1240"/>
+  <rect class="lane-bg-right" x="490" y="74" width="602" height="1240"/>
+  <rect class="lane-hdr" x="28" y="74" width="462" height="36"/>
+  <rect class="lane-hdr" x="490" y="74" width="602" height="36"/>
+  <text class="lane-title" x="259.0" y="97">Jogador</text>
+  <text class="lane-title" x="791.0" y="97">Sistema (GameVault)</text>
+  <circle cx="285" cy="142" r="11" fill="#1a202c"/>
+  <rect class="action" x="122.0" y="188.0" width="326" height="56"/>
+  <text class="act-text" x="285" y="211.5">Escolher tipo (Digital ou Físico)</text>
+  <text class="act-text" x="285" y="228.5">e informar título, plataforma, gênero e extras</text>
+  <path class="flow" d="M 285 153 L 285 188" marker-end="url(#arr)"/>
+  <rect class="action-sys" x="670.0" y="188.0" width="330" height="56"/>
+  <text class="act-text" x="835" y="211.5">Instanciar JogoDigital ou JogoFisico</text>
+  <text class="act-text" x="835" y="228.5">(validar campos e status via setters)</text>
+  <path class="flow" d="M 448 216 L 670 216" marker-end="url(#arr)"/>
+  <polygon class="diamond" points="835,284 855,304 835,324 815,304"/>
+  <path class="flow" d="M 835 244 L 835 284" marker-end="url(#arr)"/>
+  <text class="dec-label" x="863" y="308">Dados válidos?</text>
+  <rect class="action-err" x="515.0" y="282.0" width="200" height="44"/>
+  <text class="act-text-err" x="615" y="299.5">Exibir erro de validação</text>
+  <text class="act-text-err" x="615" y="316.5">(ValueError)</text>
+  <path class="flow-err" d="M 815 304 L 715 304" marker-end="url(#arr-err)"/>
+  <text class="guard-err" x="765.0" y="296" text-anchor="middle">[Não]</text>
+  <path class="flow-err" d="M 515 304 L 285 304 L 285 244" marker-end="url(#arr-err)"/>
+  <rect class="action-sys" x="665.0" y="366.0" width="340" height="52"/>
+  <text class="act-text" x="835" y="387.5">Biblioteca.adicionar_jogo(jogo)</text>
+  <text class="act-text" x="835" y="404.5">(verificar duplicidade: título + plataforma)</text>
+  <path class="flow" d="M 835 324 L 835 366" marker-end="url(#arr)"/>
+  <text class="guard" x="845" y="349.0">[Sim]</text>
+  <polygon class="diamond" points="835,458 855,478 835,498 815,478"/>
+  <path class="flow" d="M 835 418 L 835 458" marker-end="url(#arr)"/>
+  <text class="dec-label" x="863" y="482">Já cadastrado?</text>
+  <rect class="action-err" x="512.5" y="456.0" width="205" height="44"/>
+  <text class="act-text-err" x="615" y="473.5">Exibir erro de duplicidade</text>
+  <text class="act-text-err" x="615" y="490.5">(ValueError)</text>
+  <path class="flow-err" d="M 815 478 L 717.5 478" marker-end="url(#arr-err)"/>
+  <text class="guard-err" x="766.25" y="470" text-anchor="middle">[Sim]</text>
+  <path class="flow-err" d="M 512.5 478 L 72 478 L 72 216 L 122 216" marker-end="url(#arr-err)"/>
+  <rect class="action-sys" x="675.0" y="544.0" width="320" height="48"/>
+  <text class="act-text" x="835" y="563.5">Adicionar jogo em Biblioteca._jogos</text>
+  <text class="act-text" x="835" y="580.5">(agregação concluída)</text>
+  <path class="flow" d="M 835 498 L 835 544" marker-end="url(#arr)"/>
+  <text class="guard" x="845" y="525.0">[Não]</text>
+  <rect class="action" x="140.0" y="544.0" width="290" height="48"/>
+  <text class="act-text" x="285" y="563.5">Alterar status do jogo para "jogando"</text>
+  <text class="act-text" x="285" y="580.5">(jogo.status = 'jogando')</text>
+  <path class="flow" d="M 675 568 L 430 568" marker-end="url(#arr)"/>
+  <polygon class="merge" points="285,631 300,646 285,661 270,646"/>
+  <path class="flow" d="M 285 592 L 285 631" marker-end="url(#arr)"/>
+  <rect class="action" x="150.0" y="696.0" width="270" height="48"/>
+  <text class="act-text" x="285" y="715.5">Registrar sessão de jogo</text>
+  <text class="act-text" x="285" y="732.5">(informar duração em minutos)</text>
+  <path class="flow" d="M 285 661 L 285 696" marker-end="url(#arr)"/>
+  <rect class="action-sys" x="665.0" y="694.0" width="340" height="52"/>
+  <text class="act-text" x="835" y="715.5">Validar SessaoJogo(minutos &gt; 0)</text>
+  <text class="act-text" x="835" y="732.5">e salvar em jogo.registrar_sessao(sessao)</text>
+  <path class="flow" d="M 420 720 L 665 720" marker-end="url(#arr)"/>
+  <polygon class="diamond" points="285,794 305,814 285,834 265,814"/>
+  <path class="flow" d="M 835 746 L 835 814 L 305 814" marker-end="url(#arr)"/>
+  <text class="dec-label" x="285" y="786" text-anchor="middle">Adicionar anotação?</text>
+  <rect class="action" x="150.0" y="882.0" width="270" height="48"/>
+  <text class="act-text" x="285" y="901.5">Escrever texto da anotação</text>
+  <text class="act-text" x="285" y="918.5">e nota opcional (0 a 10)</text>
+  <path class="flow" d="M 285 834 L 285 882" marker-end="url(#arr)"/>
+  <text class="guard" x="295" y="862.0">[Sim]</text>
+  <rect class="action-sys" x="665.0" y="880.0" width="340" height="52"/>
+  <text class="act-text" x="835" y="901.5">Validar Anotacao(texto, nota)</text>
+  <text class="act-text" x="835" y="918.5">e salvar em jogo.adicionar_anotacao()</text>
+  <path class="flow" d="M 420 906 L 665 906" marker-end="url(#arr)"/>
+  <polygon class="merge" points="285,974 299,988 285,1002 271,988"/>
+  <path class="flow" d="M 265 814 L 118 814 L 118 988 L 271 988" marker-end="url(#arr)"/>
+  <text class="guard" x="128" y="806">[Não]</text>
+  <path class="flow" d="M 835 932 L 835 988 L 299 988" marker-end="url(#arr)"/>
+  <polygon class="diamond" points="285,1042 305,1062 285,1082 265,1062"/>
+  <path class="flow" d="M 285 1002 L 285 1042" marker-end="url(#arr)"/>
+  <text class="dec-label" x="313" y="1066">Concluiu ou abandonou?</text>
+  <path class="flow" d="M 265 1062 L 54 1062 L 54 646 L 270 646" marker-end="url(#arr)"/>
+  <rect class="pill" x="62" y="746" width="76" height="52"/>
+  <text class="guard" x="64" y="762">[Não:</text>
+  <text class="guard" x="64" y="778">continuar</text>
+  <text class="guard" x="64" y="794">jogando]</text>
+  <rect class="action" x="132.0" y="1138.0" width="306" height="52"/>
+  <text class="act-text" x="285" y="1159.5">Atualizar status para "zerado"</text>
+  <text class="act-text" x="285" y="1176.5">ou "abandonado" e consultar estatísticas</text>
+  <path class="flow" d="M 285 1082 L 285 1138" marker-end="url(#arr)"/>
+  <text class="guard" x="295" y="1114.0">[Sim]</text>
+  <rect class="action-sys" x="655.0" y="1133.0" width="360" height="62"/>
+  <text class="act-text" x="835" y="1151.0">Atualizar jogo.status e exibir estatísticas</text>
+  <text class="act-text" x="835" y="1168.0">(horas_totais, jogo_mais_jogado,</text>
+  <text class="act-text" x="835" y="1185.0">nota_media_geral, resumo_por_status)</text>
+  <path class="flow" d="M 438 1164 L 655 1164" marker-end="url(#arr)"/>
+  <circle cx="835" cy="1264" r="14" fill="none" stroke="#1a202c" stroke-width="2.2"/>
+  <circle cx="835" cy="1264" r="9" fill="#1a202c"/>
+  <path class="flow" d="M 835 1195 L 835 1250" marker-end="url(#arr)"/>
+</svg>
